@@ -11,9 +11,29 @@ IDS2026_HW10.ipynb – CRISP-DM workflow covering data preparation, modeling, ev
 
 README.md – Project overview, structure, and reproduction instructions.
 
-# How to Reproduce
-Clone the repository (https://github.com/Tobias1789/IDS-Project-E8) and place games.csv in the project directory.
+## How to reproduce
 
-Set up a Python 3 environment.
+**Requirements:** Python 3.9+.
 
-Open the project notebook and run all cells from top to bottom (Kernel > Restart & Run All).
+**Steps**
+1. Clone the repository and enter the folder:
+   `git clone https://github.com/Tobias1789/IDS-Project-E8`
+   `cd IDS-Project-E8`
+2. Check that `games.csv` is in the same folder as the notebook. The notebook
+   reads it with a relative path (`pd.read_csv("games.csv")`). If it is missing,
+   download it from https://www.kaggle.com/datasets/datasnaek/chess.
+3. Start Jupyter (`jupyter notebook`), open `IDS2026_HW10.ipynb` and choose
+   **Kernel > Restart & Run All**. 
+
+**What the notebook does, in order**
+1. Cleans the raw data and builds the `prepared` table (Section 1).
+2. Splits it 80/20 into train and test sets (`random_state=1`, stratified by outcome).
+3. Fits the baseline, the Random Forest and the logistic regression (Section 2).
+4. Compares them on the test set and draws the figures (Sections 3 and 4).
+
+**How to check you got the same result**
+- `prepared.shape` should be (18814, 10).
+- Baseline test RMSE should be about 0.425.
+- Because all random steps use a fixed `random_state`, the split and the
+  Random Forest results should match ours (small differences are possible with
+  other library versions).
