@@ -15,6 +15,8 @@ We use Lichess game data to answer two questions:
 # Repository Structure
 Chess_predictor.ipynb - The full analysis: data cleaning, board features, models, evaluation and all poster figures.
 
+E8_poster.pdf – Project poster
+
 games.csv – Lichess chess games dataset used in the project.
 
 IDS2026_HW10_checkpoint.ipynb – CRISP-DM workflow covering data preparation, modeling, evaluation, and poster figures.
